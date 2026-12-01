@@ -1,0 +1,18 @@
+
+2D blobs: (256, 256), porosity 0.600, 20000 steps, 10000 walkers, 5 seeds
+  pytrax 78 s, gtrax 12 s (including cargo)
+  origin      axis 0: pytrax 2.997 ± 0.015   gtrax 2.991 ± 0.009   diff -0.2% (± 0.6%)
+  origin      axis 1: pytrax 3.287 ± 0.018   gtrax 3.299 ± 0.024   diff +0.3% (± 0.9%)
+  second_half axis 0: pytrax 3.913 ± 0.052   gtrax 3.829 ± 0.049   diff -2.2% (± 1.8%)
+  second_half axis 1: pytrax 3.966 ± 0.099   gtrax 3.913 ± 0.068   diff -1.3% (± 3.0%)
+  gtrax's own reading: 3.829, 3.913
+
+3D blobs, flattened in z: (96, 96, 96), porosity 0.500, 20000 steps, 10000 walkers, 5 seeds
+  pytrax 110 s, gtrax 18 s (including cargo)
+  origin      axis 0: pytrax 1.692 ± 0.008   gtrax 1.708 ± 0.011   diff +1.0% (± 0.8%)
+  origin      axis 1: pytrax 1.723 ± 0.014   gtrax 1.710 ± 0.011   diff -0.7% (± 1.0%)
+  origin      axis 2: pytrax 5.110 ± 0.021   gtrax 5.102 ± 0.023   diff -0.2% (± 0.6%)
+  second_half axis 0: pytrax 1.726 ± 0.022   gtrax 1.702 ± 0.006   diff -1.4% (± 1.3%)
+  second_half axis 1: pytrax 1.734 ± 0.017   gtrax 1.734 ± 0.021   diff -0.0% (± 1.6%)
+  second_half axis 2: pytrax 5.141 ± 0.080   gtrax 5.192 ± 0.052   diff +1.0% (± 1.8%)
+  gtrax's own reading: 1.702, 1.734, 5.192

@@ -1,0 +1,23 @@
+# Build:  cargo build --release --target wasm32-unknown-unknown
+#         cp target/wasm32-unknown-unknown/release/gtrax.wasm ../../public/gtrax/
+# Test:   cargo test --release
+# The page that loads it is public/gtrax/index.html in the site.
+[package]
+name = "gtrax-web"
+version = "0.1.0"
+edition = "2021"
+repository = "https://github.com/modlit/gtrax"
+license = "MIT"
+
+[lib]
+name = "gtrax"
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+strip = true
+
+[dependencies]
+tiff = { version = "0.11.3", default-features = false, features = ["lzw", "deflate"] }
