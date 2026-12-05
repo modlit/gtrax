@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  # The engine the page loads. The live site's gtrax.wasm is 252225 bytes; the limit leaves about 15%
+  # headroom, so an accidental jump (a debug build, a new dependency, lost LTO) fails here. Raise it
+  # on purpose when the engine grows.
+  WASM: target/wasm32-unknown-unknown/release/gtrax.wasm
+  WASM_MAX_BYTES: 290816
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Test
+        run: cargo test --release --locked
+      - name: Build the WebAssembly engine
+        run: cargo build --release --locked --target wasm32-unknown-unknown
+      - name: Check its size
+        run: |
+          size=$(stat -c %s "$WASM")
+          echo "$(basename "$WASM"): $size bytes (limit $WASM_MAX_BYTES)" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$size" -gt "$WASM_MAX_BYTES" ]; then
+            echo "::error::$(basename "$WASM") is $size bytes, over the $WASM_MAX_BYTES-byte limit"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gtrax.wasm
+          path: ${{ env.WASM }}
